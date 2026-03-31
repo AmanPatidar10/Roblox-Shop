@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>Knight_God Shop</title>
+</head>
+
+<body>
+  <canvas id="particleCanvas"></canvas>
+  <div class="ambient-blob blob-1"></div>
+  <div class="ambient-blob blob-2"></div>
+  <div class="ambient-blob blob-3"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div id="usernameModal" class="username-overlay">
+    <div class="username-box">
+      <div class="username-avatar"><i class="fas fa-gamepad"></i></div>
+      <div class="username-title">KNIGHT GOD SHOP</div>
+      <div class="username-sub">Grand Line Trading Hub</div>
+      <form id="usernameForm">
+        <div class="username-input-wrap"><i class="fas fa-user"></i><input id="usernameInput" class="username-input"
+            type="text" placeholder="Enter your Roblox Username" autofocus></div>
+        <div id="usernameError" class="username-error"></div>
+        <button type="submit" class="username-btn"><i class="fas fa-sign-in-alt"></i> Enter Trading Hub</button>
+      </form>
+      <div class="username-hint">Your username will be saved for trading</div>
+    </div>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;position:relative;z-index:1;">
+
+    <!-- ★★★★★ PREMIUM TOP NAV ★★★★★ -->
+    <nav class="top-nav" id="topNav">
+      <a href="#" class="nav-brand" onclick="switchTab('home');return false;">
+        <img class="nav-brand-img" src="Image/AP Knight (4).png" width="32" height="32" alt="KG">
+        <span class="nav-brand-text">KNIGHT GOD</span>
+      </a>
+      <div class="nav-scroll" id="navScroll">
+        <button class="nav-item active" data-tab="home">
+          <i class="fas fa-home"></i><span>Home</span>
+        </button>
+        <button class="nav-item" data-tab="fruits">
+          <i class="fas fa-apple-alt"></i><span>Fruits</span>
+        </button>
+        <button class="nav-item" data-tab="gamepasses">
+          <i class="fas fa-ticket-alt"></i><span>Passes</span>
+        </button>
+        <button class="nav-item" data-tab="products">
+          <i class="fas fa-box"></i><span>Shop</span>
+        </button>
+        <button class="nav-item" data-tab="trade">
+          <i class="fas fa-balance-scale"></i><span>Trade</span>
+        </button>
+        <button class="nav-item" data-tab="history" id="historyNavItem">
+          <i class="fas fa-history"></i><span>History</span>
+        </button>
+      </div>
+      <div class="nav-spacer"></div>
+    </nav>
+
+    <div class="hero-header">
+      <div class="hero-gradient"></div>
+      <div class="hero-content">
+        <div class="brand-sub">GRAND LINE TRADING HUB</div>
+        <div class="tagline"><i class="fas fa-qrcode"></i> Scan & Pay with UPI &nbsp;|&nbsp; Trusted Value Calculator
+        </div>
+        <div id="welcomeBadge" class="welcome-badge" style="display:none;"><i class="fas fa-crown"></i><span
+            id="welcomeName"></span><button class="change-username-btn" onclick="changeUsername()"><i class="fas fa-pen"
+              style="font-size:.6rem;margin-right:2px;"></i>Change</button></div>
+      </div>
+    </div>
+
+    <div style="flex:1;overflow:auto;">
+      <div id="homeTab" class="tab-content active">
+        <div class="welcome-card"><img src="Image/Blox Fruit.png" alt="Blox Fruit"></div>
+        <div class="quick-grid">
+          <div class="quick-btn" onclick="switchTab('fruits')"><i class="fas fa-bolt" style="color:#a855f7;"></i> Browse
+            Fruits</div>
+          <div class="quick-btn" onclick="switchTab('trade')"><i class="fas fa-balance-scale"
+              style="color:var(--gold);"></i> Trade Calc</div>
+        </div>
+      </div>
+
+      <div id="fruitsTab" class="tab-content">
+        <div class="filter-bar">
+          <div class="filter-glass">
+            <div class="search-wrap">
+              <i class="fas fa-search search-icon"></i>
+              <input id="fruitSearch" class="search-input" type="text" placeholder="Search fruits...">
+              <button class="search-clear" id="searchClear" onclick="clearSearch()"><i
+                  class="fas fa-times"></i></button>
+              <span class="search-count" id="searchCount">41</span>
+            </div>
+            <div class="active-tags" id="activeTags"></div>
+            <div class="filter-group">
+              <div class="filter-group-head">
+                <div class="filter-group-label"><i class="fas fa-diamond"></i> Rarity</div>
+                <div class="filter-group-total" id="rarityTotal">41 fruits</div>
+              </div>
+              <div class="chip-scroll-wrap" id="rarityScrollWrap">
+                <div class="chip-row" id="rarityPills"></div>
+              </div>
+            </div>
+            <div class="filter-group">
+              <div class="filter-group-head">
+                <div class="filter-group-label"><i class="fas fa-shapes"></i> Type</div>
+                <div class="filter-group-total" id="typeTotal">3 types</div>
+              </div>
+              <div class="chip-scroll-wrap" id="typeScrollWrap">
+                <div class="chip-row" id="typePills"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fruit-grid" id="fruitGrid"></div>
+      </div>
+
+      <div id="gamepassesTab" class="tab-content">
+        <div class="section-header">
+          <div class="section-title"><span class="title-icon"
+              style="background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,140,0,.06));border:1px solid rgba(255,215,0,.15);"><i
+                class="fas fa-ticket-alt" style="color:var(--gold);"></i></span>Game Passes</div>
+          <div class="section-sub">Power up your Blox Fruit experience</div>
+        </div>
+        <div class="shop-grid" id="gpGrid"></div>
+      </div>
+
+      <div id="productsTab" class="tab-content">
+        <div class="section-header">
+          <div class="section-title"><span class="title-icon"
+              style="background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(0,185,242,.06));border:1px solid rgba(59,130,246,.15);"><i
+                class="fas fa-box" style="color:#60a5fa;"></i></span>Products</div>
+          <div class="section-sub">Essential items for every player</div>
+        </div>
+        <div class="shop-grid" id="prodGrid"></div>
+      </div>
+
+      <div id="tradeTab" class="tab-content">
+        <div class="trade-wrap">
+          <div class="trade-title">
+            <h2><i class="fas fa-balance-scale"></i> Value Calculator</h2>
+            <p>Add items to compare trade values side by side</p>
+          </div>
+          <div class="dual-panel">
+            <div class="trade-panel">
+              <div class="panel-head you"><i class="fas fa-arrow-down"></i> YOU</div>
+              <div class="panel-stats">
+                <div class="pstat">
+                  <div class="pstat-label">Value</div>
+                  <div class="pstat-val" id="yourValue">0</div>
+                </div>
+                <div class="pstat">
+                  <div class="pstat-label">Demand</div>
+                  <div class="pstat-val" id="yourDemand">0/10</div>
+                </div>
+              </div>
+              <div class="slot-grid" id="yourSlots"></div>
+            </div>
+            <div class="trade-panel">
+              <div class="panel-head them"><i class="fas fa-arrow-up"></i> THEM</div>
+              <div class="panel-stats">
+                <div class="pstat">
+                  <div class="pstat-label">Value</div>
+                  <div class="pstat-val" id="theirValue">0</div>
+                </div>
+                <div class="pstat">
+                  <div class="pstat-label">Demand</div>
+                  <div class="pstat-val" id="theirDemand">0/10</div>
+                </div>
+              </div>
+              <div class="slot-grid" id="theirSlots"></div>
+            </div>
+          </div>
+          <div class="result-card" id="tradeResult">
+            <div class="verdict-row"><i class="fas fa-coins verdict-icon" style="color:var(--warning);"></i>
+              <div class="verdict-text" style="color:var(--warning);">FAIR TRADE</div>
+            </div>
+            <div class="value-diff">Difference: 0</div>
+          </div>
+          <div class="trade-controls"><label class="toggle-del"><input type="checkbox" id="deleteModeToggle"><i
+                class="fas fa-trash-alt"></i> Delete Mode</label><button class="reset-btn" id="resetTradeBtn"><i
+                class="fas fa-eraser"></i> Reset All</button></div>
+        </div>
+      </div>
+
+      <div id="historyTab" class="tab-content">
+        <div class="history-wrap">
+          <div class="history-head">
+            <h2><i class="fas fa-history"></i> History</h2><button class="clear-btn" onclick="clearHistory()"><i
+                class="fas fa-trash-alt"></i> Clear All</button>
+          </div>
+          <div id="historyStats"></div>
+          <div id="historyList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="buyDialog" class="dialog-overlay">
+    <div class="buy-box">
+      <div class="buy-avatar" id="buyAvatarWrap"><span id="buyLetter"></span></div>
+      <div class="buy-name" id="buyName"></div>
+      <div class="buy-price" id="buyPrice"></div>
+      <div class="buy-question">Do you want to buy this item?</div>
+      <div class="buy-btns"><button class="bbtn bbtn-yes" onclick="confirmBuy()"><i class="fas fa-check-circle"></i>
+          Buy</button><button class="bbtn bbtn-no" onclick="closeBuyDialog()"><i class="fas fa-times-circle"></i>
+          Cancel</button></div>
+    </div>
+  </div>
+  <div id="qrDialog" class="dialog-overlay">
+    <div class="qr-box">
+      <div class="qr-title"><i class="fas fa-qrcode" style="margin-right:6px;"></i>Scan to Pay</div>
+      <div class="qr-subtitle" id="qrSubtitle">Paying for: Item</div>
+      <div class="qr-img-wrap"><img id="qrImg" src="" alt="QR" style="width:170px;height:170px;"></div>
+      <div><button class="upi-id-btn" onclick="copyUPI()"><span
+            style="font-size:.62rem;color:var(--text-muted);">UPI:</span><span
+            class="upi-val">patidar-aman10@ptaxis</span><i class="far fa-copy" style="font-size:.72rem;"></i></button>
+      </div>
+      <div id="qrBadge" class="upi-total-badge" style="margin-top:12px;"></div>
+      <div class="qr-action-btns"><button class="qr-action-btn complete" onclick="showPaymentConfirmation()"><i
+            class="fab fa-whatsapp"></i> Payment Complete</button><button class="qr-action-btn cancel"
+          onclick="paymentNo()"><i class="fas fa-times"></i> Cancel</button></div>
+    </div>
+  </div>
+  <div id="confirmDialog" class="dialog-overlay">
+    <div class="confirm-box">
+      <div class="confirm-icon"><i class="fas fa-check-circle"></i></div>
+      <div class="confirm-title">Payment Completed?</div>
+      <div class="confirm-message">Confirm your UPI payment before proceeding to WhatsApp. Take a clear screenshot
+        showing the Transaction ID, amount, date, and time, and send it on WhatsApp for verification.</div>
+      <div class="confirm-btns"><button class="cbtn cbtn-yes" onclick="paymentComplete()"><i
+            class="fab fa-whatsapp"></i> Yes, Paid</button><button class="cbtn cbtn-no"
+          onclick="closeConfirmDialog()"><i class="fas fa-times"></i> Not Yet</button></div>
+    </div>
+  </div>
+  <div id="pickerModal" class="picker-overlay">
+    <div class="picker-box">
+      <div class="picker-header">
+        <h3><i class="fas fa-th"></i> Select Item</h3><button class="picker-close" onclick="closePicker()"><i
+            class="fas fa-times"></i></button>
+      </div>
+      <div style="position:relative;"><i class="fas fa-search"
+          style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:.75rem;"></i><input
+          id="pickerSearch" class="picker-search" type="text" placeholder="Search items..."></div>
+      <div class="picker-cats" id="pickerCats" style="margin-top:12px;"></div>
+      <div class="picker-items" id="pickerItems"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="Image/AP Knight (4).png" width="32" height="32" alt="KG"> KNIGHT GOD SHOP
+          </div>
+          <p class="footer-brand-text">Your trusted marketplace for Blox Fruit trading. Secure UPI payments with instant
+            WhatsApp verification and a real-time value calculator for fair trades.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@AP_Knight10" target="_blank" title="YouTube"><i
+                class="fab fa-youtube"></i></a>
+            <a href="https://wa.me/919982325319" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://discord.gg/xM4hfUkb8J" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+            <a href="https://www.instagram.com/its._aman_10" target="_blank" title="Instagram"><i
+                class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <div class="footer-links">
+            <a class="footer-link" href="https://discord.gg/xM4hfUkb8J" target="_blank"><i class="fas fa-headset"></i>
+              Support Server</a>
+            <a class="footer-link" onclick="switchTab('fruits');return false;"><i class="fas fa-apple-alt"></i> Browse
+              Fruits</a>
+            <a class="footer-link" onclick="switchTab('gamepasses');return false;"><i class="fas fa-ticket-alt"></i>
+              Game Passes</a>
+            <a class="footer-link" onclick="switchTab('trade');return false;"><i class="fas fa-balance-scale"></i> Trade
+              Calculator</a>
+            <a class="footer-link" onclick="switchTab('history');return false;"><i class="fas fa-history"></i> Purchase
+              History</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <div class="footer-links">
+            <a class="footer-link" onclick="showToast('Terms of Service page coming soon','info');return false;"><i
+                class="fas fa-file-alt"></i> Terms of Service</a>
+            <a class="footer-link" onclick="showToast('Privacy Policy page coming soon','info');return false;"><i
+                class="fas fa-shield-alt"></i> Privacy Policy</a>
+            <a class="footer-link" onclick="showToast('Refund Policy page coming soon','info');return false;"><i
+                class="fas fa-undo-alt"></i> Refund Policy</a>
+            <a class="footer-link" onclick="showToast('FAQ page coming soon','info');return false;"><i
+                class="fas fa-question-circle"></i> FAQ</a>
+          </div>
+          <div class="footer-stats">
+            <div class="footer-stat">
+              <div class="footer-stat-val">41</div>
+              <div class="footer-stat-label">Fruits</div>
+            </div>
+            <div class="footer-stat">
+              <div class="footer-stat-val">7</div>
+              <div class="footer-stat-label">Passes</div>
+            </div>
+            <div class="footer-stat">
+              <div class="footer-stat-val">5</div>
+              <div class="footer-stat-label">Products</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <div class="footer-copy">&copy; 2026 <span>KNIGHT GOD Shop</span>. All rights reserved.</div>
+        <div class="footer-badge"><i class="fas fa-shield-alt"></i> Secure UPI Payments</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
